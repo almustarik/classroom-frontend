@@ -1,8 +1,7 @@
-
-import { Search } from "lucide-react";
-import { useMemo, useState } from "react";
-import { useTable } from "@refinedev/react-table";
-import { ColumnDef } from "@tanstack/react-table";
+import { Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { useTable } from '@refinedev/react-table';
+import { ColumnDef } from '@tanstack/react-table';
 
 import {
   Select,
@@ -10,26 +9,26 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { ListView } from "@/components/refine-ui/views/list-view";
-import { CreateButton } from "@/components/refine-ui/buttons/create";
-import { Breadcrumb } from "@/components/refine-ui/layout/breadcrumb";
-import { DataTable } from "@/components/refine-ui/data-table/data-table";
+} from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { ListView } from '@/components/refine-ui/views/list-view';
+import { CreateButton } from '@/components/refine-ui/buttons/create';
+import { Breadcrumb } from '@/components/refine-ui/layout/breadcrumb';
+import { DataTable } from '@/components/refine-ui/data-table/data-table';
 
-import { Subject } from "@/types";
-import { DEPARTMENT_OPTIONS } from "@/constants";
+import { Subject } from '@/types';
+import { DEPARTMENT_OPTIONS } from '@/constants';
 
 const SubjectListPage = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedDepartment, setSelectedDepartment] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedDepartment, setSelectedDepartment] = useState<string>('all');
 
   const subjectColumns = useMemo<ColumnDef<Subject>[]>(
     () => [
       {
-        id: "code",
-        accessorKey: "code",
+        id: 'code',
+        accessorKey: 'code',
         size: 100,
         header: () => <p className="column-title ml-2">Code</p>,
         cell: ({ getValue }) => {
@@ -38,8 +37,8 @@ const SubjectListPage = () => {
         },
       },
       {
-        id: "name",
-        accessorKey: "name",
+        id: 'name',
+        accessorKey: 'name',
         size: 200,
         header: () => <p className="column-title">Name</p>,
         cell: ({ getValue }) => {
@@ -47,11 +46,11 @@ const SubjectListPage = () => {
 
           return <span className="text-foreground">{subjectName}</span>;
         },
-        filterFn: "includesString",
+        filterFn: 'includesString',
       },
       {
-        id: "department",
-        accessorKey: "department",
+        id: 'department',
+        accessorKey: 'department.name',
         size: 150,
         header: () => <p className="column-title">Department</p>,
         cell: ({ getValue }) => {
@@ -61,8 +60,8 @@ const SubjectListPage = () => {
         },
       },
       {
-        id: "description",
-        accessorKey: "description",
+        id: 'description',
+        accessorKey: 'description',
         size: 300,
         header: () => <p className="column-title">Description</p>,
         cell: ({ getValue }) => {
@@ -74,16 +73,16 @@ const SubjectListPage = () => {
         },
       },
     ],
-    []
+    [],
   );
 
   const departmentFilters =
-    selectedDepartment === "all"
+    selectedDepartment === 'all'
       ? []
       : [
           {
-            field: "department",
-            operator: "eq" as const,
+            field: 'department',
+            operator: 'eq' as const,
             value: selectedDepartment,
           },
         ];
@@ -91,8 +90,8 @@ const SubjectListPage = () => {
   const searchFilters = searchQuery
     ? [
         {
-          field: "name",
-          operator: "contains" as const,
+          field: 'name',
+          operator: 'contains' as const,
           value: searchQuery,
         },
       ]
@@ -101,10 +100,10 @@ const SubjectListPage = () => {
   const subjectTable = useTable<Subject>({
     columns: subjectColumns,
     refineCoreProps: {
-      resource: "subjects",
+      resource: 'subjects',
       pagination: {
         pageSize: 10,
-        mode: "server",
+        mode: 'server',
       },
       filters: {
         // Compose refine filters from the current UI selections.
@@ -113,8 +112,8 @@ const SubjectListPage = () => {
       sorters: {
         initial: [
           {
-            field: "id",
-            order: "desc",
+            field: 'id',
+            order: 'desc',
           },
         ],
       },
