@@ -15,7 +15,7 @@ import { useNotificationProvider } from './components/refine-ui/notification/use
 import { ThemeProvider } from './components/refine-ui/theme/theme-provider';
 import Dashboard from './pages/dashboard';
 import SubjectCreate from './pages/subjects/create';
-import SubjectList from './pages/subjects/list';
+import SubjectListPage from './pages/subjects/list';
 import { dataProvider } from './providers/data';
 
 function App() {
@@ -57,7 +57,7 @@ function App() {
                 >
                   <Route path="/" element={<Dashboard />} />
                   <Route path="subjects">
-                    <Route index element={<SubjectList />} />
+                    <Route index element={<SubjectListPage />} />
                     <Route path="create" element={<SubjectCreate />} />
                   </Route>
                 </Route>
