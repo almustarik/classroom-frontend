@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -37,7 +37,7 @@
   --sidebar-border: oklch(0.9037 0 0);
   --sidebar-ring: oklch(0.8348 0.1302 160.908);
   --font-sans: Outfit, sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-mono: monospace;
   --radius: 0.5rem;
   --shadow-x: 0px;
@@ -97,7 +97,7 @@
   --sidebar-border: oklch(0.2809 0 0);
   --sidebar-ring: oklch(0.8003 0.1821 151.711);
   --font-sans: Outfit, sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-mono: monospace;
   --radius: 0.5rem;
   --shadow-x: 0px;
@@ -250,11 +250,11 @@ body {
     .form {
       @apply space-y-6;
 
-      [data-slot="label"] {
+      [data-slot='label'] {
         @apply text-sm font-medium;
       }
 
-      [data-slot="input"] {
+      [data-slot='input'] {
         @apply w-full;
       }
     }
@@ -334,11 +334,11 @@ body {
     .form {
       @apply space-y-6;
 
-      [data-slot="label"] {
+      [data-slot='label'] {
         @apply text-sm font-medium;
       }
 
-      [data-slot="input"] {
+      [data-slot='input'] {
         @apply w-full;
       }
     }
@@ -504,11 +504,11 @@ body {
           @apply px-3 py-1;
         }
 
-        [data-status="active"] {
+        [data-status='active'] {
           @apply bg-green-600 text-white;
         }
 
-        [data-status="inactive"] {
+        [data-status='inactive'] {
           @apply bg-gray-600 text-white;
         }
       }
